@@ -9,11 +9,13 @@ import {
     FolderOpen
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
+import { useToastStore } from '@/store/toastStore';
 import activityService, { ActivityData, DocumentAttachment } from '@/services/activityService';
 
 export default function CreateActivityPage() {
     const router = useRouter();
     const { token } = useAuthStore();
+    const toast = useToastStore();
 
     // --- States ---
     const [loading, setLoading] = useState(false);
@@ -144,11 +146,11 @@ export default function CreateActivityPage() {
         // --- เรียก service เพื่อส่งข้อมูล
         try {
             await activityService.create(data);
-            alert('บันทึกกิจกรรมและอัปโหลดไฟล์เรียบร้อย!');
+            toast.success('บันทึกกิจกรรมและอัปโหลดไฟล์เรียบร้อย!');
             router.push('/activities/manage');
         } catch (error: any) {
             console.log(error);
-            alert(error.response?.data?.message || 'เกิดข้อผิดพลาด');
+            toast.error(error.response?.data?.message || 'เกิดข้อผิดพลาด');
         } finally {
             setLoading(false);
         }

@@ -11,12 +11,12 @@ const Header = () => {
 
   return (
     <header className="py-8 h-20 bg-white/80 backdrop-blur-md border-b border-slate-100 px-4 md:px-8 flex items-center justify-between sticky top-0 z-10">
-      
-<div className="flex items-center gap-4">
+
+      <div className="flex items-center gap-4">
         {/*ปุ่ม Toggle Sidebar - แสดงทุกหน้าจอ */}
-        <button 
+        <button
           onClick={toggleSidebar}
-          className="md:hidden p-2 hover:bg-slate-50 rounded-xl text-slate-600 transition-colors"
+          className="lg:hidden p-2 hover:bg-slate-50 rounded-xl text-slate-600 transition-colors"
         >
           <Menu size={32} />
         </button>
@@ -52,12 +52,12 @@ const Header = () => {
               {user?.faculty_name || 'ไม่ระบุคณะ'}
             </p>
           </div>
-          
+
           <div className="relative">
             {user?.profile_img ? (
-              <img 
-                src={user.profile_img} 
-                alt="Profile" 
+              <img
+                src={user.profile_img}
+                alt="Profile"
                 className="w-11 h-11 rounded-xl object-cover ring-2 ring-slate-50 shadow-md group-hover:ring-indigo-100 transition-all"
               />
             ) : (
@@ -94,9 +94,9 @@ export default Header;
 //       {/* Search Bar */}
 //       <div className="relative w-96 group">
 //         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors" size={18} />
-//         <input 
-//           type="text" 
-//           placeholder="ค้นหากิจกรรมหรือข้อมูล..." 
+//         <input
+//           type="text"
+//           placeholder="ค้นหากิจกรรมหรือข้อมูล..."
 //           className="w-full bg-slate-50 border-none rounded-2xl py-2.5 pl-12 pr-4 text-sm focus:ring-2 focus:ring-indigo-100 transition-all outline-none"
 //         />
 //       </div>
@@ -123,9 +123,9 @@ export default Header;
 //           </div>
 //           <div className="relative">
 //             {user?.profile_img ? (
-//               <img 
-//                 src={user.profile_img} 
-//                 alt="Profile" 
+//               <img
+//                 src={user.profile_img}
+//                 alt="Profile"
 //                 className="w-11 h-11 rounded-xl object-cover ring-2 ring-slate-50 shadow-md group-hover:ring-indigo-100 transition-all"
 //               />
 //             ) : (

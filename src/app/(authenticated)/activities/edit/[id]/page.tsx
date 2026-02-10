@@ -8,12 +8,14 @@ import {
     FolderOpen
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
+import { useToastStore } from '@/store/toastStore';
 import activityService, { ActivityData, DocumentAttachment } from '@/services/activityService';
 
 export default function EditActivityPage() {
     const router = useRouter();
     const params = useParams();
     const activityId = params.id as string;
+    const toast = useToastStore();
 
     // --- States ---
     const [loading, setLoading] = useState(false);
@@ -134,7 +136,7 @@ export default function EditActivityPage() {
 
             } catch (err) {
                 console.error("Failed to fetch data", err);
-                alert("ไม่สามารถโหลดข้อมูลกิจกรรมได้");
+                toast.error("ไม่สามารถโหลดข้อมูลกิจกรรมได้");
                 router.push('/activities/manage');
             } finally {
                 setFetching(false);
@@ -226,10 +228,10 @@ export default function EditActivityPage() {
         try {
             // เรียกใช้ service.update (ต้องส่ง ID ไปด้วย)
             await activityService.update(activityId, data);
-            alert('อัปเดตกิจกรรมเรียบร้อยแล้ว!');
+            toast.success('อัปเดตกิจกรรมเรียบร้อยแล้ว!');
             router.push('/activities/manage');
         } catch (error: any) {
-            alert(error.response?.data?.message || 'เกิดข้อผิดพลาดในการอัปเดต');
+            toast.error(error.response?.data?.message || 'เกิดข้อผิดพลาดในการอัปเดต');
         } finally {
             setLoading(false);
         }
@@ -534,7 +536,7 @@ export default function EditActivityPage() {
                                     <p className=" text-slate-500 uppercase ml-1">เอกสารเดิม</p>
                                     {existingDocs.map((doc) => (
                                         <>
-                                        {/* <div key={doc.id} className="flex items-center justify-between px-4 py-2 bg-slate-50 rounded-[1.5rem] border-2 border-slate-100 group hover:border-blue-200 transition-all">
+                                            {/* <div key={doc.id} className="flex items-center justify-between px-4 py-2 bg-slate-50 rounded-[1.5rem] border-2 border-slate-100 group hover:border-blue-200 transition-all">
                                             <div className="flex items-center gap-3">
                                                 <div className="p-2 bg-white text-blue-500 rounded-xl shadow-sm">
                                                     <FileText size={18} />
@@ -583,7 +585,7 @@ export default function EditActivityPage() {
                                                 </div>
                                             </div>
 
-</>
+                                        </>
                                     ))}
                                 </div>
                             )}
@@ -641,7 +643,7 @@ export default function EditActivityPage() {
                             </div>
                         </div>
                     </section>
-{/* selectdocs:{JSON.stringify(selectedDocs)} <hr/>
+                    {/* selectdocs:{JSON.stringify(selectedDocs)} <hr/>
 deleteDocIds:{JSON.stringify(deletedDocIds)}<hr/>
 selectedFile:{JSON.stringify(selectedFile)}<hr/> */}
 

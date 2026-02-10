@@ -3,6 +3,7 @@
 import { useAuthStore } from '@/store/authStore';
 import Sidebar from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
+import ToastContainer from '@/components/ui/ToastContainer';
 
 // export default function DashboardLayout({ children }: { children: React.ReactNode }) {
 //   const { user } = useAuthStore();
@@ -32,6 +33,7 @@ export default function AuthenticatedLayout({ children }: { children: React.Reac
           {children}
         </main>
       </div>
+      <ToastContainer />
     </div>
   );
 }
