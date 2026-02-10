@@ -5,7 +5,18 @@
   --foreground: #171717;
 }
 
-@theme inline {
+@theme {
+  /* กำหนดสีหลัก (Blue Accent) ตาม UI ตัวอย่าง */
+  --color-primary: #2563EB;
+  --color-secondary: #F8F9FD;
+  --color-accent: #64748B;
+
+  /* กำหนดความมนของ Card (3xl) */
+  --radius-3xl: 1.5rem;
+
+  /* กำหนด Font ตามสไตล์ Modern Dashboard */
+  --font-sans: "Inter", "Sarabun", ui-sans-serif, system-ui;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -14,8 +25,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* --background: #0a0a0a;
+    --foreground: #ededed; */
+    --color-background: var(--foreground);
+    --color-foreground: var(--background);
   }
 }
 

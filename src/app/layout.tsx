@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Sarabun } from "next/font/google";
 import "./globals.css";
+
+// ตั้งค่าฟอนต์ Sarabun
+const sarabun = Sarabun({
+  subsets: ['thai', 'latin'],
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800'],
+  variable: '--font-sarabun', // สร้าง CSS Variable ไว้ใช้ใน Tailwind
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,13 +29,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+  // return (
+  //   <html lang="en">
+  //     <body
+  //       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+  //     >
+  //       {children}
+  //     </body>
+  //   </html>
+  // );
+return (
+    <html lang="th" className={sarabun.variable}>
+      <body className={sarabun.className}>
         {children}
       </body>
     </html>
   );
+
 }
